@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Pack Grupo Órbita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <div id="checkout-container" class="fade-in">
+        <!-- Top Banner -->
+        <header class="top-banner">
+            <img src="banner.png" 
+                 alt="Banner Pack Grupo Órbita" 
+                 onerror="handleImageError(this, 'banner')">
+        </header>
+
+        <main class="content">
+            <!-- Product Card -->
+            <section class="product-info shadow-card">
+                <div class="product-visual">
+                    <img src="logo.png" 
+                         alt="Capa Pack Grupo Órbita" 
+                         loading="lazy" 
+                         onerror="handleImageError(this, 'product')">
+                </div>
+                <div class="product-details">
+                    <h1>Pack Grupo Órbita</h1>
+                    <p class="product-price">R$ 19,90</p>
+                    <ul class="benefits">
+                        <li><span class="check">✓</span> Acesso Vitalício</li>
+                        <li><span class="check">✓</span> Entrega Imediata</li>
+                        <li><span class="check">✓</span> Suporte Via E-mail</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Order Bump -->
+            <section class="order-bump shadow-card" id="order-bump-container">
+                <div class="bump-header">
+                    <input type="checkbox" id="bump-checkbox">
+                    <label for="bump-checkbox" class="bump-label">
+                        <span class="custom-check"></span>
+                        OFERTA EXCLUSIVA <span class="bump-badge">R$ 9,90</span>
+                    </label>
+                </div>
+                <div class="bump-content">
+                    <div class="bump-img">
+                        <img src="logo2.png" 
+                             alt="Wallpapers Premium" 
+                             onerror="handleImageError(this, 'bump')">
+                    </div>
+                    <div class="bump-text">
+                        <h3>Pack de Wallpapers Premium</h3>
+                        <p>Acesso a mais de 290 wallpapers premium exclusivos por tempo limitado.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Checkout Form -->
+            <section class="checkout-form shadow-card">
+                <div class="form-group" id="name-group">
+                    <label for="full-name">Nome Completo</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="full-name" placeholder="Digite seu nome completo..." required>
+                    </div>
+                    <span class="error-msg" id="name-error">Por favor, insira seu nome completo.</span>
+                </div>
+
+                <div class="payment-summary">
+                    <div class="summary-row">
+                        <span>Produto</span>
+                        <span id="base-price-display">R$ 19,90</span>
+                    </div>
+                    <div class="summary-row bump-row hidden" id="summary-bump-row">
+                        <span>Pack de Wallpapers</span>
+                        <span>R$ 9,90</span>
+                    </div>
+                    <hr>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="total-price-display">R$ 19,90</span>
+                    </div>
+                </div>
+
+                <button id="finish-btn" class="primary-btn">FINALIZAR COMPRA</button>
+            </section>
+        </main>
+    </div>
+
+    <!-- PIX Modal Overlay -->
+    <div id="pix-modal" class="modal-overlay hidden">
+        <div class="modal-content shadow-card">
+            <button class="close-modal" id="close-pix-modal">&times;</button>
+            <h2>Finalize seu Pagamento via PIX</h2>
+            <p class="modal-subtitle">Escaneie o QR Code abaixo no app do seu banco</p>
+            
+            <div class="qr-container">
+                <div id="qrcode"></div>
+                <div class="qr-info">
+                    <p class="total-label">Total a pagar:</p>
+                    <p class="total-value" id="modal-total-value">R$ 19,90</p>
+                </div>
+            </div>
+
+            <div class="pix-key-section">
+                <p>Ou copie a chave PIX:</p>
+                <div class="copy-box">
+                    <input type="text" id="pix-payload-input" readonly value="Copiando payload...">
+                    <button id="copy-pix-btn">Copiar</button>
+                </div>
+            </div>
+
+            <div class="payment-steps">
+                <div class="step"><span>1</span> Abra o app do seu banco</div>
+                <div class="step"><span>2</span> Escolha a opção PIX</div>
+                <div class="step"><span>3</span> Escaneie ou use Copia e Cola</div>
+            </div>
+
+            <button id="already-paid-btn" class="secondary-btn">JÁ REALIZEI O PAGAMENTO</button>
+        </div>
+    </div>
+
+    <!-- Success Page -->
+    <div id="success-container" class="hidden">
+        <div class="success-card shadow-card">
+            <div class="success-icon">✓</div>
+            <h2>Pagamento enviado para análise!</h2>
+            <p>Para acelerar seu acesso ao produto, envie o comprovante (ou aguarde a liberação automática) para:</p>
+            <a href="mailto:hnzdev@outlook.com" class="email-link">hnzdev@outlook.com</a>
+            <p class="success-footer">Nossa equipe irá liberar seu acesso rapidamente.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
